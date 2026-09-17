@@ -1,0 +1,187 @@
+/* src/App.css */
+:root {
+  /* YOUR PALETTE */
+  --arctic: #D3D1CE;       /* Bright Text / Highlights */
+  --apres-ski: #6C6D74;    /* Secondary / Borders */
+  --slopes: #B3B7BA;       /* Accents / Links */
+  --midnight: #090F15;     /* Deep Background */
+  --mountainside: #262E36; /* Panel Background */
+  
+  /* Utilities */
+  --glass-bg: rgba(38, 46, 54, 0.65); /* Mountainside with transparency */
+  --glass-border: rgba(108, 109, 116, 0.3); /* Apres Ski with transparency */
+}
+
+body {
+  /* Subtle radial gradient from Mountainside to Midnight */
+  background: radial-gradient(circle at 50% 50%, var(--mountainside), var(--midnight));
+  background-size: 200% 200%;
+  animation: subtleShift 10s ease infinite;
+  color: var(--arctic);
+  font-family: 'Inter', system-ui, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+}
+
+@keyframes subtleShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.studio-container {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 3rem;
+  border-radius: 16px;
+  width: 440px;
+  /* Deep shadow using Midnight color */
+  box-shadow: 0 20px 50px rgba(9, 15, 21, 0.6);
+  border: 1px solid var(--glass-border);
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.studio-container:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 25px 60px rgba(9, 15, 21, 0.8);
+}
+
+h1 {
+  font-size: 2.2rem;
+  margin-bottom: 2rem;
+  color: var(--arctic);
+  font-weight: 300; /* Thinner font fits this aesthetic better */
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--apres-ski);
+  padding-bottom: 1rem;
+  display: inline-block;
+}
+
+/* Upload Zone */
+.upload-zone {
+  border: 1px dashed var(--apres-ski);
+  background: rgba(9, 15, 21, 0.3); /* Midnight tint */
+  padding: 3rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 2rem;
+}
+
+.upload-zone:hover {
+  border-color: var(--arctic);
+  background: rgba(211, 209, 206, 0.05); /* Arctic tint */
+}
+
+.upload-zone input[type="file"] {
+  width: 100%;
+  color: var(--slopes);
+}
+
+/* Main Button */
+button {
+  margin-top: 1rem;
+  background: var(--mountainside);
+  color: var(--arctic);
+  border: 1px solid var(--apres-ski);
+  padding: 16px 24px;
+  border-radius: 4px; /* Sharper corners for this theme */
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  width: 100%;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+button:hover:not(:disabled) {
+  background: var(--arctic);
+  color: var(--midnight); /* Invert colors on hover */
+  border-color: var(--arctic);
+  box-shadow: 0 0 20px rgba(211, 209, 206, 0.2);
+}
+
+button:disabled {
+  background: rgba(9, 15, 21, 0.5);
+  color: var(--apres-ski);
+  border-color: transparent;
+  cursor: not-allowed;
+}
+
+/* Loading Spinner */
+.loader-container {
+  margin-top: 2rem;
+}
+
+.loader {
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--apres-ski);
+  border-top-color: var(--arctic); /* Arctic spinner */
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto;
+}
+
+@keyframes spin { 100% { transform: rotate(360deg); } }
+
+/* Results */
+.results {
+  margin-top: 3rem;
+  text-align: left;
+  animation: slideUp 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.stem-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(9, 15, 21, 0.4); /* Midnight bg */
+  padding: 15px 20px;
+  margin-bottom: 12px;
+  border-radius: 6px;
+  border-left: 2px solid var(--slopes);
+  transition: all 0.2s ease;
+}
+
+.stem-row:hover {
+  background: rgba(9, 15, 21, 0.8);
+  border-left-color: var(--arctic);
+  transform: translateX(5px);
+}
+
+.stem-name {
+  font-weight: 500;
+  color: var(--slopes);
+  letter-spacing: 1px;
+}
+
+.stem-link {
+  color: var(--arctic);
+  text-decoration: none;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  border: 1px solid var(--apres-ski);
+  padding: 6px 12px;
+  border-radius: 2px;
+  transition: all 0.2s;
+}
+
+.stem-link:hover {
+  background: var(--arctic);
+  color: var(--midnight);
+  border-color: var(--arctic);
+}

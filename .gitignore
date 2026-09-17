@@ -1,0 +1,23 @@
+# Secrets & credentials
+.env
+*.csv
+Access Key*/
+
+# Python
+__pycache__/
+*.pyc
+venv/
+*.egg-info/
+
+# Generated output
+separated/
+temp_downloads/
+
+# Redis
+dump.rdb
+
+# macOS
+.DS_Store
+
+# Node (handled by Frontend/.gitignore too)
+node_modules/
